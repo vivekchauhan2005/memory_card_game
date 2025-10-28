@@ -1,0 +1,171 @@
+/* --- Root Colors --- */
+:root {
+  --bg-color: #fce4ec;
+  --text-color: #333;
+  --card-front: #ffd54f;
+  --card-back: #ff7043;
+  --btn-color: #ff4081;
+  --btn-hover: #f50057;
+  --level-easy: #4caf50;
+  --level-medium: #ff9800;
+  --level-hard: #f44336;
+}
+
+body.dark {
+  --bg-color: #222;
+  --text-color: #eee;
+  --card-front: #607d8b;
+  --card-back: #455a64;
+  --btn-color: #ff4081;
+  --btn-hover: #f50057;
+  --level-easy: #81c784;
+  --level-medium: #ffb74d;
+  --level-hard: #e57373;
+}
+
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  transition: all 0.5s;
+  position: relative;
+}
+
+.container {
+  text-align: center;
+  width: 600px;
+  max-width: 95%;
+}
+
+h1 {
+  color: #d81b60;
+  text-shadow: 2px 2px #ffeb3b;
+  margin-bottom: 15px;
+  font-size: 2.2rem;
+}
+
+.controls {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  background-color: var(--btn-color);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  background-color: var(--btn-hover);
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.level-btn {
+  width: 80px;
+  height: 40px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-size: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.level-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+.level-easy { background-color: var(--level-easy); }
+.level-medium { background-color: var(--level-medium); }
+.level-hard { background-color: var(--level-hard); }
+
+.stats {
+  margin: 10px 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 120px);
+  grid-gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.card {
+  width: 120px;
+  height: 120px;
+  border-radius: 15px;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s, box-shadow 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+  box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+}
+
+.card .front {
+  background: var(--card-front);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  color: white;
+  backface-visibility: hidden;
+  text-shadow: 2px 2px #555;
+  border-radius: 15px;
+}
+
+.card .back {
+  transform: rotateY(180deg);
+  background: var(--card-back);
+  border-radius: 15px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* --- Confetti Canvas --- */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memory Card Game for Kids</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🧠 Memory Game</h1>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="level-btn level-easy" onclick="setLevel('easy')">Easy</button>
+      <button class="level-btn level-medium" onclick="setLevel('medium')">Medium</button>
+      <button class="level-btn level-hard" onclick="setLevel('hard')">Hard</button>
+      <button id="themeBtn">🌙 Dark Mode</button>
+      <button id="restartBtn">🔄 Reset Game</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <span id="moves">Moves: 0</span>
+      <span id="timer">Time: 60s</span>
+      <span id="score">Score: 0</span>
+    </div>
+
+    <!-- Game Board -->
+    <div class="game-board" id="gameBoard"></div>
+    <p id="message"></p>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="correctSound" src="correct.mp3"></audio>
+  <audio id="wrongSound" src="wrong.mp3"></audio>
+  <audio id="bgMusic" src="background.mp3" loop></audio>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
